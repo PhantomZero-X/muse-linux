@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Muse
+Comment=Unofficial Muse desktop shell for Linux (not made by Meta)
+Exec=muse-linux
+Icon=ai.muse.linux.unofficial
+Terminal=false
+Categories=Utility;Network;
+StartupWMClass=ai.muse.linux.unofficial
+StartupNotify=true

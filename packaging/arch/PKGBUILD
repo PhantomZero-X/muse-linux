@@ -1,0 +1,38 @@
+# Unofficial Muse desktop shell for Linux — build from local source tree.
+# Usage: cd packaging/arch && makepkg -si
+# (Builds from the checkout two directories up; no network source tarball.)
+pkgname=muse-linux
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Unofficial Muse (muse.ai) desktop shell for Linux — Tauri + WebKitGTK, not made by Meta"
+arch=('x86_64')
+url="https://github.com/PhantomZero-X/muse-linux"
+license=('MIT')
+depends=('webkit2gtk-4.1' 'libayatana-appindicator' 'librsvg' 'openssl')
+makedepends=('rust' 'cargo' 'pkgconf' 'python' 'python-pillow')
+options=('!lto')
+
+_srcroot="$(cd "$startdir/../.." && pwd)"
+
+build() {
+  python3 "$_srcroot/scripts/generate-icons.py"
+  cd "$_srcroot/src-tauri"
+  export CARGO_TARGET_DIR="$srcdir/target"
+  cargo build --release --locked 2>/dev/null || cargo build --release
+}
+
+package() {
+  install -Dm755 "$srcdir/target/release/muse-linux" "$pkgdir/usr/bin/muse-linux"
+  install -Dm644 "$_srcroot/packaging/ai.muse.linux.unofficial.desktop" \
+    "$pkgdir/usr/share/applications/ai.muse.linux.unofficial.desktop"
+  for size in 32 64 128 256 512; do
+    case $size in
+      256) icon="128x128@2x.png" ;;
+      512) icon="icon.png" ;;
+      *)   icon="${size}x${size}.png" ;;
+    esac
+    install -Dm644 "$_srcroot/src-tauri/icons/$icon" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/ai.muse.linux.unofficial.png"
+  done
+  install -Dm644 "$_srcroot/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+}
