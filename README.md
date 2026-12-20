@@ -31,16 +31,25 @@ random link in a chat can't trap you in a fake "Muse" window.
 ### CachyOS / Arch (AppImage, recommended)
 
 ```bash
-chmod +x muse-linux-0.1.0-x86_64.AppImage
-./muse-linux-0.1.0-x86_64.AppImage
+curl -LO https://github.com/PhantomZero-X/muse-linux/releases/download/v0.1.0/Muse_0.1.0_amd64.AppImage
+chmod +x Muse_0.1.0_amd64.AppImage
+./Muse_0.1.0_amd64.AppImage
 ```
 
 The AppImage bundles its WebKitGTK/GTK libraries (that's why it's
 ~79 MB while the bare binary is 8.5 MB), so it should run as-is.
 AppImages need FUSE; if yours complains, run with
-`--appimage-extract-and-run`. For the tray icon you still want
-`libayatana-appindicator` on the system
-(`sudo pacman -S libayatana-appindicator`).
+`--appimage-extract-and-run`.
+
+System deps for the full experience: media playback (voice/video)
+needs GStreamer plugins, and the tray icon needs
+`libayatana-appindicator`. Install them with a **full** upgrade —
+partial upgrades on Arch/CachyOS break dependency pins and pacman
+will refuse:
+
+```bash
+sudo pacman -Syu gst-plugins-base gst-plugins-good gst-libav libayatana-appindicator
+```
 
 For a proper launcher entry, either use
 [AppImageLauncher](https://github.com/TheAssassin/AppImageLauncher), or
@@ -53,7 +62,8 @@ Arch package from source: `cd packaging/arch && makepkg -si`.
 ### Debian / Ubuntu
 
 ```bash
-sudo apt install ./muse-linux_0.1.0_amd64.deb
+curl -LO https://github.com/PhantomZero-X/muse-linux/releases/download/v0.1.0/Muse_0.1.0_amd64.deb
+sudo apt install ./Muse_0.1.0_amd64.deb
 ```
 
 ## Use
